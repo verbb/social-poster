@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed a high-severity access control vulnerability.
+
 ## 2.3.4 - 2022-06-03
 
 ### Fixed

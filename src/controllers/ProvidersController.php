@@ -14,6 +14,17 @@ class ProvidersController extends Controller
     // Public Methods
     // =========================================================================
 
+    public function beforeAction($action)
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        $this->requirePermission('social-poster:providers');
+
+        return true;
+    }
+
     public function actionIndex(): Response
     {
         $providers = SocialPoster::$plugin->getProviders()->getAllProviders();
@@ -41,6 +52,7 @@ class ProvidersController extends Controller
     public function actionSaveOauthProvider()
     {
         $this->requirePostRequest();
+
         $request = Craft::$app->getRequest();
 
         $handle = $request->getBodyParam('handle');

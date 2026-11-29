@@ -11,6 +11,17 @@ class PluginController extends Controller
     // Public Methods
     // =========================================================================
 
+    public function beforeAction($action)
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        $this->requirePermission('social-poster:settings');
+
+        return true;
+    }
+
     public function actionSettings()
     {
         $settings = SocialPoster::$plugin->getSettings();

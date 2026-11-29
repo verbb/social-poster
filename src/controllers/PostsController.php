@@ -11,6 +11,17 @@ class PostsController extends Controller
     // Public Methods
     // =========================================================================
 
+    public function beforeAction($action)
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        $this->requirePermission('social-poster:posts');
+
+        return true;
+    }
+
     public function actionIndex()
     {
         return $this->renderTemplate('social-poster/posts');

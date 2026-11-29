@@ -21,7 +21,7 @@ class AccountsController extends Controller
     // Constants
     // =========================================================================
 
-    const EVENT_AFTER_OAUTH_CALLBACK = 'afterOauthCallback';
+    public const EVENT_AFTER_OAUTH_CALLBACK = 'afterOauthCallback';
 
 
     // Properties
@@ -34,6 +34,20 @@ class AccountsController extends Controller
 
     // Public Methods
     // =========================================================================
+
+    public function beforeAction($action)
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        // The provider redirects guests to the callback, which hands back to `connect` to finish.
+        if ($action->id !== 'callback') {
+            $this->requirePermission('social-poster:accounts');
+        }
+
+        return true;
+    }
 
     public function actionIndex(): Response
     {
@@ -354,4 +368,3 @@ class AccountsController extends Controller
         Craft::$app->getSession()->remove('socialposter.originUrl');
     }
 }
-
