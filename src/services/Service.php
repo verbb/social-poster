@@ -30,7 +30,7 @@ class Service extends Component
 
             return;
         }
-        
+
         if ($settings->enabledSections != '*') {
             $enabledSectionIds = Db::idsByUids(Table::SECTIONS, $settings->enabledSections);
 
@@ -95,6 +95,30 @@ class Service extends Component
             return;
         }
 
+        // Posted values are rendered as templates, so guest saves (such as public entry forms) never post.
+        if (Craft::$app->getUser()->getIsGuest()) {
+            SocialPoster::log('Entry saved by a guest, skipping.');
+
+            return;
+        }
+
+        // Match the sections the entry sidebar is shown for.
+        $settings = SocialPoster::$plugin->getSettings();
+
+        if (!$settings->enabledSections) {
+            return;
+        }
+
+        if ($settings->enabledSections != '*') {
+            $enabledSectionIds = Db::idsByUids(Table::SECTIONS, $settings->enabledSections);
+
+            if (!in_array($entry->sectionId, $enabledSectionIds)) {
+                SocialPoster::log('Entry not in allowed section, skipping.');
+
+                return;
+            }
+        }
+
         $chosenAccounts = $request->getParam('socialPoster');
 
         // Firstly, has the user selected any social media to post to?
@@ -118,7 +142,7 @@ class Service extends Component
 
                 continue;
             }
-                
+
             // Parse content with the entry's content
             if (isset($payload['title'])) {
                 $payload['title'] = Craft::$app->getView()->renderObjectTemplate($payload['title'], $entry);
@@ -134,7 +158,7 @@ class Service extends Component
 
             // Get the image (if one)
             $payload['picture'] = '';
-            
+
             if (isset($payload['imageField']) && $payload['imageField']) {
                 try {
                     $assetField = $entry->{$payload['imageField']};
@@ -146,7 +170,7 @@ class Service extends Component
                             $payload['picture'] = $asset->url;
                         }
                     }
-                } catch (\Thowable $e) {
+                } catch (\Throwable $e) {
                     SocialPoster::error('Unable to process asset: ' . $e->getMessage());
                 }
             }

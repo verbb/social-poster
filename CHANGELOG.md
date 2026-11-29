@@ -2,8 +2,13 @@
 
 ## Unreleased
 
+### Changed
+- Entries saved by guests, or in sections not enabled for Social Poster, are no longer posted to social media.
+
 ### Fixed
 - Fixed a high-severity access control vulnerability.
+- Fixed a high-severity template injection vulnerability.
+- Fixed an error when an entry’s image field couldn’t be processed.
 
 ## 2.3.4 - 2022-06-03
 
