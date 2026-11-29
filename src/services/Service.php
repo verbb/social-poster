@@ -170,7 +170,7 @@ class Service extends Component
                             $payload['picture'] = $asset->url;
                         }
                     }
-                } catch (\Throwable $e) {
+                } catch (\Thowable $e) {
                     SocialPoster::error('Unable to process asset: ' . $e->getMessage());
                 }
             }
