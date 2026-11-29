@@ -10,7 +10,6 @@ use Craft;
 use craft\base\Element;
 use craft\elements\actions\Delete;
 use craft\elements\User;
-use craft\helpers\Html;
 use craft\helpers\Json;
 use craft\helpers\UrlHelper;
 
@@ -263,7 +262,7 @@ class Post extends Element
 
                         return '<div class="sp-provider" style="--bg-color: ' . $account->primaryColor . '">' .
                             $icon .
-                            '<span class="sp-provider-label">' . Html::encode($account->name) . '</span>' .
+                            '<span class="sp-provider-label">' . $account->name . '</span>' .
                         '</div>';
                     }
                 }

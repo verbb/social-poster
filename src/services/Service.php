@@ -85,12 +85,6 @@ class Service extends Component
             return;
         }
 
-        if (!$this->_isEnabledForEntry($entry)) {
-            SocialPoster::log('Entry not in allowed section.');
-
-            return;
-        }
-
         $chosenAccounts = $request->getParam('socialPoster');
 
         // Firstly, has the user selected any social media to post to?
@@ -110,7 +104,7 @@ class Service extends Component
             // Load in the defaults for this provider, as defined in Social Poster settings
             $configuredAccount = $accountsService->getAccountByHandle($accountHandle);
 
-            if (!$configuredAccount || $configuredAccount instanceof MissingAccount || !$configuredAccount->enabled || !$configuredAccount->isConfigured()) {
+            if (!$configuredAccount || $configuredAccount instanceof MissingAccount) {
                 SocialPoster::log('Account ' . $accountHandle . ' is unavailable, skipping.');
 
                 continue;
