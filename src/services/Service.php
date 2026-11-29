@@ -2,6 +2,7 @@
 namespace verbb\socialposter\services;
 
 use verbb\socialposter\SocialPoster;
+use verbb\socialposter\accounts\MissingAccount;
 use verbb\socialposter\base\AccountInterface;
 use verbb\socialposter\elements\Post;
 use verbb\socialposter\models\Payload;
@@ -109,7 +110,7 @@ class Service extends Component
             // Load in the defaults for this provider, as defined in Social Poster settings
             $configuredAccount = $accountsService->getAccountByHandle($accountHandle);
 
-            if (!$configuredAccount || !$configuredAccount->enabled || !$configuredAccount->isConfigured()) {
+            if (!$configuredAccount || $configuredAccount instanceof MissingAccount || !$configuredAccount->enabled || !$configuredAccount->isConfigured()) {
                 SocialPoster::info('Account ' . $accountHandle . ' is unavailable, skipping.');
 
                 continue;
