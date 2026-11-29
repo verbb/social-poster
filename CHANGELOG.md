@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- Account, provider, post and settings actions now require the matching Social Poster permission (Accounts, Providers, Posts or Settings). Admins and users who already hold those permissions are unaffected.
 - Entries saved by guests, or in sections not enabled for Social Poster, are no longer posted to social media.
 
 ### Fixed
