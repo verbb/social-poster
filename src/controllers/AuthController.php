@@ -4,6 +4,7 @@ namespace verbb\socialposter\controllers;
 use verbb\socialposter\SocialPoster;
 
 use Craft;
+use craft\elements\User;
 use craft\web\Controller;
 
 use yii\web\Response;
@@ -18,7 +19,7 @@ class AuthController extends Controller
     // Properties
     // =========================================================================
 
-    protected array|int|bool $allowAnonymous = ['connect', 'callback'];
+    protected array|int|bool $allowAnonymous = ['callback'];
 
 
     // Public Methods
@@ -36,6 +37,9 @@ class AuthController extends Controller
 
     public function actionConnect(): ?Response
     {
+        $this->requirePermission('socialPoster-accounts');
+        $this->requirePostRequest();
+
         $accountHandle = $this->request->getRequiredParam('account');
 
         try {
@@ -45,6 +49,9 @@ class AuthController extends Controller
 
             // Keep track of which account instance is for, so we can fetch it in the callback
             Session::set('accountHandle', $accountHandle);
+
+            // Keep track of who started the connection, so the callback only saves a token they're allowed to
+            Session::set('socialPosterUserId', Craft::$app->getUser()->getId());
 
             return Auth::$plugin->getOAuth()->connect('social-poster', $account);
         } catch (Throwable $e) {
@@ -61,13 +68,18 @@ class AuthController extends Controller
 
     public function actionCallback(): ?Response
     {
-
         // Restore the session data that we saved before authorization redirection from the cache back to session
         Session::restoreSession($this->request->getParam('state'));
-        
+
         // Get both the origin (failure) and redirect (success) URLs
         $origin = Session::get('origin');
         $redirect = Session::get('redirect');
+
+        if (!$this->_canConnect(Session::get('socialPosterUserId'))) {
+            Session::setError('social-poster', Craft::t('social-poster', 'You don’t have permission to connect this account.'), true);
+
+            return $this->redirect($origin);
+        }
 
         // Get the account we're current authorizing
         if (!($accountHandle = Session::get('accountHandle'))) {
@@ -118,6 +130,9 @@ class AuthController extends Controller
 
     public function actionDisconnect(): ?Response
     {
+        $this->requirePermission('socialPoster-accounts');
+        $this->requirePostRequest();
+
         $accountHandle = $this->request->getRequiredParam('account');
 
         if (!($account = SocialPoster::$plugin->getAccounts()->getAccountByHandle($accountHandle))) {
@@ -130,4 +145,22 @@ class AuthController extends Controller
         return $this->asModelSuccess($account, Craft::t('social-poster', '{provider} disconnected.', ['provider' => $account->providerName]), 'account');
     }
 
+
+    // Private Methods
+    // =========================================================================
+
+    private function _canConnect(mixed $userId): bool
+    {
+        if (!is_int($userId) && !(is_string($userId) && ctype_digit($userId))) {
+            return false;
+        }
+
+        $user = Craft::$app->getUsers()->getUserById((int)$userId);
+
+        return $user
+            && $user->getStatus() === User::STATUS_ACTIVE
+            && !$user->locked
+            && !$user->passwordResetRequired
+            && $user->can('socialPoster-accounts');
+    }
 }

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Connecting, disconnecting and managing accounts now requires the “Accounts” permission, and managing posts requires the “Posts” permission.
+- Only admins can now use environment variables in account settings.
+
+### Fixed
+- Fixed a high-severity authorization bypass vulnerability.
+- Fixed a high-severity information disclosure vulnerability.
+- Fixed a medium-severity stored cross-site scripting vulnerability.
+
 ## 4.0.18 - 2026-09-23
 
 ### Changed

@@ -10,6 +10,7 @@ use Craft;
 use craft\base\Element;
 use craft\elements\actions\Delete;
 use craft\elements\User;
+use craft\helpers\Html;
 use craft\helpers\Json;
 use craft\helpers\UrlHelper;
 
@@ -152,27 +153,27 @@ class Post extends Element
 
     public function canView(User $user): bool
     {
-        return true;
+        return $user->can('socialPoster-posts');
     }
 
     public function canSave(User $user): bool
     {
-        return true;
+        return $user->can('socialPoster-posts');
     }
 
     public function canDuplicate(User $user): bool
     {
-        return true;
+        return $user->can('socialPoster-posts');
     }
 
     public function canDelete(User $user): bool
     {
-        return true;
+        return $user->can('socialPoster-posts');
     }
 
     public function canCreateDrafts(User $user): bool
     {
-        return true;
+        return $user->can('socialPoster-posts');
     }
 
     public function getOwner()
@@ -252,32 +253,32 @@ class Post extends Element
     {
         switch ($attribute) {
             case 'account':
-            {
-                if ($account = $this->getAccount()) {
-                    $icon = '';
+                {
+                    if ($account = $this->getAccount()) {
+                        $icon = '';
 
-                    if ($account->icon) {
-                        $icon = '<span class="sp-provider-icon">' . $account->icon . '</span>';
+                        if ($account->icon) {
+                            $icon = '<span class="sp-provider-icon">' . $account->icon . '</span>';
+                        }
+
+                        return '<div class="sp-provider" style="--bg-color: ' . $account->primaryColor . '">' .
+                            $icon .
+                            '<span class="sp-provider-label">' . Html::encode($account->name) . '</span>' .
+                        '</div>';
+                    }
+                }
+            case 'success':
+                {
+                    if ($this->success) {
+                        $message = $this->response['reasonPhrase'] ?? Craft::t('social-poster', 'Success');
+
+                        return '<span class="status on"></span> ' . $message;
                     }
 
-                    return '<div class="sp-provider" style="--bg-color: ' . $account->primaryColor . '">' .
-                        $icon .
-                        '<span class="sp-provider-label">' . $account->name . '</span>' .
-                    '</div>';
+                    $message = $this->response['reasonPhrase'] ?? Craft::t('social-poster', 'Error');
+
+                    return '<span class="status off"></span> ' . $message;
                 }
-            }
-            case 'success':
-            {
-                if ($this->success) {
-                    $message = $this->response['reasonPhrase'] ?? Craft::t('social-poster', 'Success');
-
-                    return '<span class="status on"></span> ' . $message;
-                }
-
-                $message = $this->response['reasonPhrase'] ?? Craft::t('social-poster', 'Error');
-
-                return '<span class="status off"></span> ' . $message;
-            }
         }
 
         return parent::tableAttributeHtml($attribute);
