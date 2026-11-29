@@ -5,10 +5,12 @@
 ### Changed
 - Connecting, disconnecting and managing accounts now requires the “Accounts” permission, and managing posts requires the “Posts” permission.
 - Only admins can now use environment variables in account settings.
+- Entries in sections outside the “Enabled Sections” setting no longer post to social media.
 
 ### Fixed
 - Fixed a high-severity authorization bypass vulnerability.
 - Fixed a high-severity information disclosure vulnerability.
+- Fixed entry submissions being able to override stored social account configuration.
 - Fixed a medium-severity stored cross-site scripting vulnerability.
 
 ## 4.0.18 - 2026-09-23

@@ -2,6 +2,8 @@
 namespace verbb\socialposter\services;
 
 use verbb\socialposter\SocialPoster;
+use verbb\socialposter\accounts\MissingAccount;
+use verbb\socialposter\base\AccountInterface;
 use verbb\socialposter\elements\Post;
 use verbb\socialposter\models\Payload;
 
@@ -11,6 +13,7 @@ use craft\db\Table;
 use craft\elements\Entry;
 use craft\events\DefineHtmlEvent;
 use craft\events\ModelEvent;
+use craft\fields\Assets;
 use craft\helpers\Db;
 use craft\helpers\ElementHelper;
 use craft\helpers\Json;
@@ -25,24 +28,11 @@ class Service extends Component
     public function renderEntrySidebar(DefineHtmlEvent $event): void
     {
         $entry = $event->sender->getCanonical();
-        
-        $settings = SocialPoster::$plugin->getSettings();
 
-        // Make sure social poster is enabled for this section - or all section
-        if (!$settings->enabledSections) {
-            SocialPoster::log('New enabled sections.');
+        if (!$this->_isEnabledForEntry($entry)) {
+            SocialPoster::log('Entry not in allowed section.');
 
             return;
-        }
-
-        if ($settings->enabledSections != '*') {
-            $enabledSectionIds = Db::idsByUids(Table::SECTIONS, $settings->enabledSections);
-
-            if (!in_array($entry->sectionId, $enabledSectionIds)) {
-                SocialPoster::log('Entry not in allowed section.');
-
-                return;
-            }
         }
 
         $accounts = SocialPoster::$plugin->getAccounts()->getAllConfiguredAccounts();
@@ -95,21 +85,40 @@ class Service extends Component
             return;
         }
 
+        if (!$this->_isEnabledForEntry($entry)) {
+            SocialPoster::log('Entry not in allowed section.');
+
+            return;
+        }
+
         $chosenAccounts = $request->getParam('socialPoster');
 
         // Firstly, has the user selected any social media to post to?
-        if (!$chosenAccounts) {
+        if (!is_array($chosenAccounts) || !$chosenAccounts) {
             SocialPoster::log('No accounts set to post to, skipping.');
 
             return;
         }
 
         foreach ($chosenAccounts as $accountHandle => $postChosenAccount) {
-            // Load in the defaults for this provider, as defined in Social Poster settings
-            $account = $accountsService->getAccountByHandle($accountHandle);
+            if (!is_string($accountHandle) || !is_array($postChosenAccount)) {
+                SocialPoster::log('Invalid account post data, skipping.');
 
-            // Allow posted data to override anything in our defaults
-            Craft::configure($account, $postChosenAccount);
+                continue;
+            }
+
+            // Load in the defaults for this provider, as defined in Social Poster settings
+            $configuredAccount = $accountsService->getAccountByHandle($accountHandle);
+
+            if (!$configuredAccount || $configuredAccount instanceof MissingAccount || !$configuredAccount->enabled || !$configuredAccount->isConfigured()) {
+                SocialPoster::log('Account ' . $accountHandle . ' is unavailable, skipping.');
+
+                continue;
+            }
+
+            // Keep the configured account immutable and apply only per-post content overrides.
+            $account = clone $configuredAccount;
+            $this->_applyPostOverrides($account, $postChosenAccount);
 
             // Only post to the enabled ones
             if (!$account->autoPost) {
@@ -154,5 +163,56 @@ class Service extends Component
                 SocialPoster::error('Unable to save post: ' . Json::encode($post->getErrors()));
             }
         }
+    }
+
+
+    // Private Methods
+    // =========================================================================
+
+    private function _applyPostOverrides(AccountInterface $account, array $overrides): void
+    {
+        if (array_key_exists('autoPost', $overrides) && is_scalar($overrides['autoPost'])) {
+            $autoPost = filter_var($overrides['autoPost'], FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE);
+
+            if ($autoPost !== null) {
+                $account->autoPost = $autoPost;
+            }
+        }
+
+        foreach (['title', 'url', 'message'] as $attribute) {
+            if (!array_key_exists($attribute, $overrides)) {
+                continue;
+            }
+
+            $value = $overrides[$attribute];
+
+            if (is_scalar($value) || $value === null) {
+                $account->$attribute = $value === null ? null : (string)$value;
+            }
+        }
+
+        if (array_key_exists('imageField', $overrides) && is_scalar($overrides['imageField'])) {
+            $imageFieldHandle = (string)$overrides['imageField'];
+            $imageField = Craft::$app->getFields()->getFieldByHandle($imageFieldHandle);
+
+            if ($imageFieldHandle === '' || $imageField instanceof Assets) {
+                $account->imageField = $imageFieldHandle;
+            }
+        }
+    }
+
+    private function _isEnabledForEntry(Entry $entry): bool
+    {
+        $enabledSections = SocialPoster::$plugin->getSettings()->enabledSections;
+
+        if (!$enabledSections) {
+            return false;
+        }
+
+        if ($enabledSections === '*') {
+            return true;
+        }
+
+        return in_array($entry->sectionId, Db::idsByUids(Table::SECTIONS, $enabledSections));
     }
 }
