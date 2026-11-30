@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 5.1.2 - 2026-11-30
 
 ### Fixed
 - Fixed an error when saving an entry with a social post for an account whose type is missing.
