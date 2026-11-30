@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.3.5 - 2026-11-30
 
 ### Changed
 - Account, provider, post and settings actions now require the matching Social Poster permission (Accounts, Providers, Posts or Settings). Admins and users who already hold those permissions are unaffected.
