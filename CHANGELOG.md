@@ -7,7 +7,7 @@
 - Entries saved by guests, or in sections not enabled for Social Poster, are no longer posted to social media.
 
 ### Fixed
-- Fixed a high-severity access control vulnerability.
+- Fixed a high-severity access control vulnerability. ([GHSA-4979-p924-hc37](https://github.com/verbb/social-poster/security/advisories/GHSA-4979-p924-hc37))
 - Fixed a high-severity template injection vulnerability.
 
 ## 2.3.4 - 2022-06-03
