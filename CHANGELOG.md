@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.0.19 - 2026-11-30
 
 ### Changed
 - Connecting, disconnecting and managing accounts now requires the “Accounts” permission, and managing posts requires the “Posts” permission.
