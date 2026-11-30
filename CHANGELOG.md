@@ -66,10 +66,10 @@
 - Update LinkedIn API version. ([#62](https://github.com/verbb/social-poster/issues/62))
 
 ### Fixed
-- Fixed a high-severity authorization bypass vulnerability.
+- Fixed a high-severity authorization bypass vulnerability. ([GHSA-4979-p924-hc37](https://github.com/verbb/social-poster/security/advisories/GHSA-4979-p924-hc37))
 - Fixed entry submissions being able to override stored social account configuration.
 - Fixed OAuth callback transaction validation.
-- Fixed authorization for connecting and disconnecting OAuth accounts.
+- Fixed authorization for connecting and disconnecting OAuth accounts. ([GHSA-4979-p924-hc37](https://github.com/verbb/social-poster/security/advisories/GHSA-4979-p924-hc37))
 - Fixed OAuth callback redirects being evaluated as Twig templates.
 
 ## 5.0.14 - 2026-09-23
