@@ -7,8 +7,8 @@
 - Only admins can now use environment variables in account settings.
 
 ### Fixed
-- Fixed a high-severity authorization bypass vulnerability.
-- Fixed a high-severity information disclosure vulnerability.
+- Fixed a high-severity authorization bypass vulnerability. ([GHSA-4979-p924-hc37](https://github.com/verbb/social-poster/security/advisories/GHSA-4979-p924-hc37))
+- Fixed a high-severity information disclosure vulnerability. ([GHSA-4979-p924-hc37](https://github.com/verbb/social-poster/security/advisories/GHSA-4979-p924-hc37))
 - Fixed entry submissions being able to override stored social account configuration.
 
 ## 4.0.18 - 2026-09-23
