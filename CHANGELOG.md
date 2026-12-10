@@ -5,6 +5,9 @@
 ### Added
 - Added the option to set an account’s LinkedIn API version with `config.restVersion` in `config/social-poster.php`, for when LinkedIn retires a version before a plugin update is out.
 
+### Changed
+- Facebook and Instagram accounts now use Meta’s Graph API v26.0, as Meta no longer supports v15.0. Set `config.graphApiVersion` for an account to use a different version.
+
 ## 5.1.2 - 2026-11-30
 
 ### Fixed

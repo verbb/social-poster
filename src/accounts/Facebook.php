@@ -42,7 +42,9 @@ class Facebook extends OAuthAccount
     public function getOAuthProviderConfig(): array
     {
         $config = parent::getOAuthProviderConfig();
-        $config['graphApiVersion'] = 'v15.0';
+        // Meta supports each Graph API version for about two years, then quietly serves calls to it with the next oldest
+        // version. Pin a current version, but let a `config.graphApiVersion` override move a site to a newer one.
+        $config['graphApiVersion'] = $this->config['graphApiVersion'] ?? 'v26.0';
 
         return $config;
     }

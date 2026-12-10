@@ -125,3 +125,19 @@ It's a requirement to provide a screencast, with a step-by-step outline of how y
 1. Show the post, posted to your chosen page in Facebook. As the app is in development mode, only you can see the post - which is the reason you need these permissions, so that everyone can see them.
 
 You need to wait up to 5 days for Facebook to review your app. You can keep your Facebook App in "Development" mode, but no posts you make will be publicly visible, only visible to you.
+
+
+## API Version
+Social Poster uses Meta's Graph API v26.0. Meta supports each Graph API version for about two years. If Meta retires it before you can update Social Poster, you can set a newer version for the account in your [configuration](docs:get-started/configuration), using the account's handle as the key.
+
+```php
+return [
+    'accounts' => [
+        'facebook' => [
+            'config' => [
+                'graphApiVersion' => 'v27.0',
+            ],
+        ],
+    ],
+];
+```

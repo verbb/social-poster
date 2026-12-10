@@ -56,3 +56,19 @@ Despite not posting to your Facebook page, you must link your Instagram Business
 ## Step 7: Select Your Facebook Page
 1. Select the **Facebook Page** that has access to your Instagram Business Account.
 1. Click the **Save** button for the account.
+
+
+## API Version
+Social Poster uses Meta's Graph API v26.0. Meta supports each Graph API version for about two years. If Meta retires it before you can update Social Poster, you can set a newer version for the account in your [configuration](docs:get-started/configuration), using the account's handle as the key.
+
+```php
+return [
+    'accounts' => [
+        'instagram' => [
+            'config' => [
+                'graphApiVersion' => 'v27.0',
+            ],
+        ],
+    ],
+];
+```
