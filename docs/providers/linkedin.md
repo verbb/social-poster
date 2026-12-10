@@ -24,3 +24,19 @@ If you want to post to **only** personal pages, you will only require the **Shar
 Once approved, verify you have the correct permissions via the **Auth** tab. Ensure you have `w_organization_social` and `r_organization_social` permissions. You should now be able to post to LinkedIn company pages.
 
 For posting to Personal pages, only the `w_member_social` permission is required.
+
+
+## API Version
+Social Poster sends a `Linkedin-Version` header with each request, which pins the LinkedIn API version it was tested against. LinkedIn retires each version about a year after its release. If LinkedIn retires the version before you can update Social Poster, you can set a newer version for the account in your [configuration](docs:get-started/configuration), using the account's handle as the key.
+
+```php
+return [
+    'accounts' => [
+        'linkedIn' => [
+            'config' => [
+                'restVersion' => '202612',
+            ],
+        ],
+    ],
+];
+```
