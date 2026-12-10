@@ -8,6 +8,9 @@
 ### Changed
 - Facebook and Instagram accounts now use Meta’s Graph API v26.0, as Meta no longer supports v15.0. Set `config.graphApiVersion` for an account to use a different version.
 
+### Fixed
+- Fixed Instagram accounts not requesting the `instagram_content_publish` and `pages_read_engagement` permissions Meta needs for publishing. Reconnect Instagram accounts to grant them.
+
 ## 5.1.2 - 2026-11-30
 
 ### Fixed

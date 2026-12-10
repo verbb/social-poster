@@ -44,8 +44,12 @@ class Instagram extends OAuthAccount
 
     public function getDefaultScopes(): array
     {
+        // Meta's content publishing endpoints need `instagram_content_publish`, and its Facebook Login guide also lists
+        // `pages_read_engagement`. Without them, connecting works but every post is refused.
         return [
             'instagram_basic',
+            'instagram_content_publish',
+            'pages_read_engagement',
             'pages_show_list',
         ];
     }
