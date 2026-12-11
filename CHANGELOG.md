@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 5.2.0 - 2026-12-11
 
 ### Added
 - Added the option to set an account’s LinkedIn API version with `config.restVersion` in `config/social-poster.php`, for when LinkedIn retires a version before a plugin update is out.
