@@ -4,7 +4,7 @@ A provider connects Social Poster accounts to a social media service, such as Fa
 
 ## Create the Provider Class
 
-Extend `verbb\socialposter\base\OAuthAccount`. Social Poster uses the [Auth](https://github.com/verbb/auth) module for OAuth, which builds on [league/oauth2-client](https://github.com/thephpleague/oauth2-client), so `getOAuthProviderClass()` returns an Auth provider or any `League\OAuth2\Client\Provider\AbstractProvider` class. The static `$providerHandle` property identifies the provider, and `sendPost()` sends the post.
+Extend `verbb\socialposter\base\OAuthAccount`. Social Poster uses the [Auth](https://github.com/verbb/auth) module for OAuth, which builds on [league/oauth2-client](https://github.com/thephpleague/oauth2-client), so `getOAuthProviderClass()` returns an Auth provider. That can be one Auth includes, or your own league/oauth2-client provider class that uses `verbb\auth\base\ProviderTrait`. The static `$providerHandle` property identifies the provider, and `sendPost()` sends the post.
 
 This class, saved as `modules/sitemodule/Example.php`, posts the message to an `api/posts` endpoint using Auth’s generic provider. Replace the endpoint, request body and OAuth settings with those of your service.
 
@@ -50,6 +50,9 @@ class Example extends OAuthAccount
         $config['urlAuthorize'] = 'https://example.com/oauth/authorize';
         $config['urlAccessToken'] = 'https://example.com/oauth/token';
         $config['urlResourceOwnerDetails'] = 'https://example.com/api/me';
+        $config['baseApiUrl'] = 'https://example.com';
+        $config['scopes'] = ['posts.write'];
+        $config['scopeSeparator'] = ' ';
 
         return $config;
     }
@@ -106,6 +109,8 @@ class Example extends OAuthAccount
     }
 }
 ```
+
+`baseApiUrl` is the address that endpoints passed to `sendRequest()` are added to, so this example posts to `https://example.com/api/posts`. The generic provider has no scopes of its own, so always set `scopes`, using an empty array if your service doesn’t have any.
 
 ## Register the Provider
 
@@ -169,7 +174,7 @@ Returns the HTML for the account’s controls in the entry sidebar, where editor
 
 **Returns:** `string`
 
-Returns the class name of the [Auth](https://github.com/verbb/auth) or league/oauth2-client provider that handles OAuth for this account. This method is static and required.
+Returns the class name of the [Auth](https://github.com/verbb/auth) provider that handles OAuth for this account. This method is static and required.
 :::
 
 ::: reference
