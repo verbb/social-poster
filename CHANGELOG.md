@@ -4,7 +4,7 @@
 
 ### Changed
 - Updating now adds Auth’s new index to its token table, so finding a connected account’s token stays fast on sites with many stored tokens.
-- Update the minimum Auth requirement to `2.1.1`.
+- Update the minimum Auth requirement to `2.2.0`.
 
 ## 5.2.0 - 2026-12-11
 

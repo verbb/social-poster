@@ -27,7 +27,7 @@
     "require": {
         "php": "^8.2",
         "craftcms/cms": "^5.0.0",
-        "verbb/auth": "^2.1.1",
+        "verbb/auth": "^2.2.0",
         "verbb/base": "^3.0.23"
     },
     "autoload": {
