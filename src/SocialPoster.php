@@ -38,7 +38,7 @@ class SocialPoster extends Plugin
     // =========================================================================
 
     public bool $hasCpSettings = true;
-    public string $schemaVersion = '2.0.3';
+    public string $schemaVersion = '2.0.4';
     public string $minVersionRequired = '2.3.2';
 
 
@@ -218,6 +218,7 @@ class SocialPoster extends Plugin
                 if (is_string($elementType) && is_a($elementType, Post::class, true)) {
                     $event->sender->requireCpRequest();
                     $event->sender->requirePermission('socialPoster-posts');
+
                     return;
                 }
             }
