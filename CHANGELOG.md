@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 5.2.1 - 2026-12-19
 
 ### Changed
 - Updating now adds Auth’s new index to its token table, so finding a connected account’s token stays fast on sites with many stored tokens.
