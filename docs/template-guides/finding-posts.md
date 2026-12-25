@@ -20,7 +20,7 @@ This example belongs in an entry's template, such as below the article. It lists
         {% for post in sentPosts %}
             {% set account = post.getAccount() %}
 
-            <li>{{ account ? account.name : 'A removed account' }}, {{ post.dateCreated | date('j F Y') }}</li>
+            <li>{{ account ? account.name : 'Unknown account' }}, {{ post.dateCreated | date('j F Y') }}</li>
         {% endfor %}
     </ul>
 {% else %}
@@ -30,7 +30,7 @@ This example belongs in an entry's template, such as below the article. It lists
 
 An entry sent to a Facebook page and a LinkedIn profile lists both accounts by the names they have under **Social Poster** → **Accounts**, with the date each post was sent. An entry that hasn't been sent anywhere, or where every attempt failed, shows “This article hasn't been shared yet.”
 
-`.ownerId(entry.id)` finds the posts sent for this entry. Posts come back newest first, as an array of [Post](docs:reference/post) objects. There's no query parameter for whether a post worked, so the example fetches them all and keeps the successful ones with Twig's `filter`. `post.getAccount()` returns the [Account](docs:reference/account) the post went to, or `null` if that account has since been deleted, which is why the example checks it before using its name.
+`.ownerId(entry.id)` finds the posts sent for this entry. Posts come back newest first, as an array of [Post](docs:reference/post) objects. There's no query parameter for whether a post worked, so the example fetches them all and keeps the successful ones with Twig's `filter`. `post.getAccount()` returns the [Account](docs:reference/account) the post went to, or `null` if it can't be found, which is why the example checks it before using its name. Deleting an account also deletes the posts sent from it, so they won't appear in this list.
 
 ## Listing Posts That Failed
 
@@ -62,7 +62,7 @@ Posts include provider error details, so put this in a template only your team c
 
             <tr>
                 <td>{{ post.owner ? post.owner.title : 'A deleted entry' }}</td>
-                <td>{{ account ? account.name : 'A removed account' }}</td>
+                <td>{{ account ? account.name : 'Unknown account' }}</td>
                 <td>{{ post.dateCreated | date('j F Y, g:i a') }}</td>
                 <td>{{ post.response.reasonPhrase ?? 'No details' }}</td>
             </tr>

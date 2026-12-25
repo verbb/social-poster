@@ -19,11 +19,11 @@ Follow these steps to configure LinkedIn for Social Poster.
 
 
 ## Company Pages vs Personal Pages
-If you want to post to **only** personal pages, you will only require the **Share on LinkedIn** product with your LinkedIn app. If you want to post to a Company page, or both a Personal _and_ Company page, you'll need to apply for the **Community Management API** product.
+If you want to post to **only** personal pages, your LinkedIn app needs the **Sign In with LinkedIn using OpenID Connect** and **Share on LinkedIn** products. If you want to post to a Company page, or both a Personal _and_ Company page, you'll need to apply for the **Community Management API** product.
 
 Once approved, verify you have the correct permissions via the **Auth** tab. Ensure you have `w_organization_social` and `r_organization_social` permissions. You should now be able to post to LinkedIn company pages.
 
-For posting to Personal pages, only the `w_member_social` permission is required.
+For posting to Personal pages, ensure you have the `openid`, `profile`, `email` and `w_member_social` permissions. Social Poster uses the first three to look up the LinkedIn member it's posting as.
 
 
 ## API Version

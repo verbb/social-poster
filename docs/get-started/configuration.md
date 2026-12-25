@@ -97,3 +97,22 @@ return [
     ],
 ];
 ```
+
+Some settings only apply to certain providers. They're useful for posting somewhere different in each environment, such as to a test page from your staging site.
+
+| Setting | Providers | What It Sets |
+| --- | --- | --- |
+| `pageId` | Facebook, Instagram | The ID of the Facebook page to post to. For Instagram, this is the page linked to your Instagram account. |
+| `endpoint` | LinkedIn | Where to post. Use `person` for a personal page, which is the default, or `organization` for a company page. |
+| `organizationId` | LinkedIn | The ID of the company page to post to, when `endpoint` is `organization`. |
+
+For example, this posts to a LinkedIn company page from the account with the `linkedIn` handle:
+
+```php
+'accounts' => [
+    'linkedIn' => [
+        'endpoint' => 'organization',
+        'organizationId' => '1234567890',
+    ],
+],
+```

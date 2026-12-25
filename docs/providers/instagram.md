@@ -40,7 +40,7 @@ Despite not posting to your Facebook page, you must link your Instagram Business
 1. In the left-hand sidebar, click the **Add Product** button.
 1. Under **Facebook Login for Business** click the **Set Up** button.
 1. Navigate to the **Facebook Login for Business** section in the left-hand sidebar, click **Settings**.
-1. For the **Valid OAuth Redirect URIs** setting, enter the value from the **Redirect URI** field in Social Feeds.
+1. For the **Valid OAuth Redirect URIs** setting, enter the value from the **Redirect URI** field in Social Poster.
 1. Click the **Save Changes** button.
 1. Navigate to **App Settings** → **Basic** item in the left-hand sidebar.
 1. Enter your domain name to the **App Domains** field.

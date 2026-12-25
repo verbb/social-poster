@@ -2,7 +2,9 @@
 
 Social Poster's permissions cover its own section of the control panel, where you connect social media accounts and review what's been posted. Set them in **Settings → Users → User Groups**, or on an individual user's **Permissions** tab.
 
-**Access Social Poster** is listed under **General**, with Craft's other permissions for reaching each plugin's section. The other three are listed under the **Social Poster** heading.
+Social Poster's section is hidden by default. Turn on **Enable CP Section** in **Settings → Social Poster**, or set [`hasCpSection`](docs:get-started/configuration#hascpsection) to `true` in your configuration file, to add it to the control panel's navigation.
+
+**Access Social Poster** is listed under **General**, with Craft's other permissions for reaching each plugin's section, once the section is turned on. The other three are listed under the **Social Poster** heading.
 
 | Permission | What It Allows |
 | --- | --- |

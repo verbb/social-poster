@@ -111,5 +111,5 @@ The post’s title, taken from the owner element’s title.
 
 **Returns:** `verbb\socialposter\base\AccountInterface|null`
 
-Returns the [Account](docs:reference/account) this post was sent from, or `null` when the account has been deleted.
+Returns the [Account](docs:reference/account) this post was sent from, or `null` when it can’t be found. Deleting an account also deletes the posts sent from it.
 :::
