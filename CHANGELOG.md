@@ -4,6 +4,7 @@
 
 ### Fixed
 - Fixed an error when saving an entry if a provider rejects its post with a response that isn’t JSON, which now records a failed post.
+- Fixed an error with Dev Mode on when viewing a post for an account type that can’t link to its posts, such as Instagram.
 
 ## 5.2.1 - 2026-12-19
 

@@ -19,7 +19,8 @@
 
     <hr>
 
-    {% set responseUrl = account.getResponseUrl(post.data) %}
+    {# Not every account type can link to its posts #}
+    {% set responseUrl = account.hasMethod('getResponseUrl') ? account.getResponseUrl(post.data) : null %}
 
     {% if responseUrl %}
         <h5>{{ 'Provider Post URL' | t('social-poster') }}</h5>
