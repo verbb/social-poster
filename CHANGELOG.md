@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed an error when saving an entry if a provider rejects its post with a response that isn’t JSON, which now records a failed post.
+
 ## 5.2.1 - 2026-12-19
 
 ### Changed

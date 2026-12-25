@@ -321,7 +321,9 @@ abstract class Account extends SavableComponent implements AccountInterface
             $statusCode = $response->getStatusCode();
             $reasonPhrase = $response->getReasonPhrase();
 
-            $data = Json::decode((string)$response->getBody());
+            // Gateways and proxies can return an HTML or plain text error page instead of JSON
+            $body = Json::decodeIfJson((string)$response->getBody());
+            $data = is_array($body) ? $body : [];
         }
 
         // Save more detail to the log file
