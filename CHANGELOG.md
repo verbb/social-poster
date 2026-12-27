@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Updated Plugin Kit to 2.6.1 and the frontend build toolchain to Vite 8.3.8.
+
 ### Fixed
 - Fixed an error when saving an entry if a provider rejects its post with a response that isn’t JSON, which now records a failed post.
 - Fixed an error with Dev Mode on when viewing a post for an account type that can’t link to its posts, such as Instagram.
