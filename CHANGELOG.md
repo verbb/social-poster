@@ -4,7 +4,7 @@
 
 ### Changed
 - Updated the minimum Auth requirement to `2.2.1`.
-- Updated Plugin Kit to 2.6.1 and the frontend build toolchain to Vite 8.3.8.
+- Updated Plugin Kit to 2.6.2 and the frontend build toolchain to Vite 8.4.6.
 
 ### Fixed
 - Fixed an error when saving an entry if a provider rejects its post with a response that isn’t JSON, which now records a failed post.

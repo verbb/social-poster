@@ -1,4 +1,4 @@
-import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g as d,h as f,i as p,l as m,m as h,n as g,o as _,p as v,r as y,s as b,t as x,u as S,v as C,w,x as T,y as E}from"./unsafe-html-CmcaZ2W5.js";var D=(e,t,n)=>(n.configurable=!0,n.enumerable=!0,Reflect.decorate&&typeof t!=`object`&&Object.defineProperty(e,t,n),n);function O(e,t){return(n,r,i)=>{let a=t=>t.renderRoot?.querySelector(e)??null;if(t){let{get:e,set:t}=typeof r==`object`?n:i??(()=>{let e=Symbol();return{get(){return this[e]},set(t){this[e]=t}}})();return D(n,r,{get(){let n=e.call(this);return n===void 0&&(n=a(this),(n!==null||this.hasUpdated)&&t.call(this,n)),n}})}return D(n,r,{get(){return a(this)}})}}function k(e=`default`){return e===`xxs`||e===`xs`?`xxs`:e===`lg`||e===`xl`?`sm`:`xs`}function A(e=`default`,t){return t||(e===`primary`||e===`secondary`||e===`dashed`||e===`outline`||e===`transparent`?e:`default`)}var j=[r,n`
+import{C as e,D as t,E as n,S as r,T as i,_,a,b,c,d,f,g,h,i as C,l,m,n as S,o,p,r as E,s,t as T,u,v,w,x,y}from"./unsafe-html-ChfmPoBa.js";var D=(e,t,n)=>(n.configurable=!0,n.enumerable=!0,Reflect.decorate&&typeof t!=`object`&&Object.defineProperty(e,t,n),n);function O(e,t){return(n,r,i)=>{let _=t=>t.renderRoot?.querySelector(e)??null;if(t){let{get:e,set:t}=typeof r==`object`?n:i??(()=>{let e=Symbol();return{get(){return this[e]},set(t){this[e]=t}}})();return D(n,r,{get(){let n=e.call(this);return n===void 0&&((n=_(this))!==null||this.hasUpdated)&&t.call(this,n),n}})}return D(n,r,{get(){return _(this)}})}}function k(e=`default`){return e===`xxs`||e===`xs`?`xxs`:e===`lg`||e===`xl`?`sm`:`xs`}function A(e=`default`,t){return t||(e===`primary`||e===`secondary`||e===`dashed`||e===`outline`||e===`transparent`?e:`default`)}var j=[r,n`
         @layer pk-component {
             :host {
                 display: block;
@@ -111,9 +111,9 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
                 }
             }
         }
-    `],M=class extends E{constructor(...e){super(...e),this.variant=`default`,this.size=`sm`,this.centered=!1}static{this.styles=j}render(){return i`
+    `],M=class extends y{constructor(...e){super(...e),this.variant=`default`,this.size=`sm`,this.centered=!1}static{this.styles=j}render(){return i`
             <div part="base" class="spinner" aria-hidden="true"></div>
-        `}};s([C({reflect:!0})],M.prototype,`variant`,void 0),s([C({reflect:!0})],M.prototype,`size`,void 0),s([C({reflect:!0})],M.prototype,`tone`,void 0),s([C({type:Boolean,reflect:!0})],M.prototype,`centered`,void 0),M=s([T(`pk-spinner`)],M);var N=n`
+        `}};b([v({reflect:!0})],M.prototype,`variant`,void 0),b([v({reflect:!0})],M.prototype,`size`,void 0),b([v({reflect:!0})],M.prototype,`tone`,void 0),b([v({type:Boolean,reflect:!0})],M.prototype,`centered`,void 0),M=b([x(`pk-spinner`)],M);var N=n`
     @layer pk-component {
         slot[name='start']::slotted(svg),
         slot[name='end']::slotted(svg) {
@@ -126,14 +126,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
             overflow: visible;
         }
     }
-`;function P(e,r=`var(--pk-btn-radius, var(--pk-radius-lg))`){let i=t(e),a=t(r);return n`
-        ${i} {
-            border-top-left-radius: var(--pk-bg-start-start-radius, ${a});
-            border-top-right-radius: var(--pk-bg-start-end-radius, ${a});
-            border-bottom-left-radius: var(--pk-bg-end-start-radius, ${a});
-            border-bottom-right-radius: var(--pk-bg-end-end-radius, ${a});
-        }
-    `}function F(){return n`
+`,P=class extends T{};P.directiveName=`unsafeSVG`,P.resultType=2;var F=E(P),I=E(class extends C{constructor(e){if(super(e),e.type!==a.ATTRIBUTE||e.name!==`class`||e.strings?.length>2)throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.")}render(e){return` `+Object.keys(e).filter(t=>e[t]).join(` `)+` `}update(e,[t]){if(this.st===void 0){this.st=new Set,e.strings!==void 0&&(this.nt=new Set(e.strings.join(` `).split(/\s/).filter(e=>e!==``)));for(let e in t)t[e]&&!this.nt?.has(e)&&this.st.add(e);return this.render(t)}let n=e.element.classList;for(let e of this.st)e in t||(n.remove(e),this.st.delete(e));for(let e in t){let r=!!t[e];r===this.st.has(e)||this.nt?.has(e)||(r?(n.add(e),this.st.add(e)):(n.remove(e),this.st.delete(e)))}return w}}),L=[r,N,n`
         :host([data-pk-group-orientation='horizontal']:not([data-pk-group-item-first]):not([data-pk-group-item-last])) {
             --pk-bg-start-start-radius: 0;
             --pk-bg-start-end-radius: 0;
@@ -167,7 +160,14 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
             --pk-bg-start-start-radius: 0;
             --pk-bg-start-end-radius: 0;
         }
-    `}function I(){return n`
+    `,function(e,r=`var(--pk-btn-radius, var(--pk-radius-lg))`){let i=t(e),_=t(r);return n`
+        ${i} {
+            border-top-left-radius: var(--pk-bg-start-start-radius, ${_});
+            border-top-right-radius: var(--pk-bg-start-end-radius, ${_});
+            border-bottom-left-radius: var(--pk-bg-end-start-radius, ${_});
+            border-bottom-right-radius: var(--pk-bg-end-end-radius, ${_});
+        }
+    `}(`.button`),n`
         :host([data-pk-group-orientation='horizontal'][data-pk-group-join][variant='outline']),
         :host([data-pk-group-orientation='horizontal'][data-pk-group-join][variant='dashed']) {
             margin-inline-start: var(--pk-bg-horizontal-indent-outlined, 0);
@@ -219,7 +219,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
         :host([data-pk-group-orientation='vertical'][data-pk-group-internal-trail][variant='default']) {
             margin-block-end: var(--pk-btn-group-gap, 1px) !important;
         }
-    `}function L(e){let r=t(e);return n`
+    `,function(e){let r=t(e);return n`
         :host([data-pk-group-orientation='horizontal'][data-pk-group-join]:not([data-pk-group-divider])) ${r} {
             border-left-width: 0;
         }
@@ -245,7 +245,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
         :host([data-pk-group-orientation='vertical'][data-pk-group-internal-trail][variant='dashed']) ${r} {
             border-bottom-width: 0;
         }
-    `}var R=class extends x{};R.directiveName=`unsafeSVG`,R.resultType=2;var z=y(R),B=y(class extends p{constructor(e){if(super(e),e.type!==o.ATTRIBUTE||e.name!==`class`||e.strings?.length>2)throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.")}render(e){return` `+Object.keys(e).filter(t=>e[t]).join(` `)+` `}update(e,[t]){if(this.st===void 0){this.st=new Set,e.strings!==void 0&&(this.nt=new Set(e.strings.join(` `).split(/\s/).filter(e=>e!==``)));for(let e in t)t[e]&&!this.nt?.has(e)&&this.st.add(e);return this.render(t)}let n=e.element.classList;for(let e of this.st)e in t||(n.remove(e),this.st.delete(e));for(let e in t){let r=!!t[e];r===this.st.has(e)||this.nt?.has(e)||(r?(n.add(e),this.st.add(e)):(n.remove(e),this.st.delete(e)))}return w}}),V=[r,N,F(),P(`.button`),I(),L(`.button`),n`
+    `}(`.button`),n`
         @layer pk-component {
             :host {
                 font-family: var(--pk-font-family);
@@ -696,6 +696,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
             }
 
             :host([variant='link']) .button:focus-visible {
+                --_focus-outline-offset: 1px;
                 box-shadow: none;
                 text-decoration: underline;
             }
@@ -843,7 +844,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
                 border-bottom-width: 0;
             }
         }
-    `],H=u(f),U=class extends E{constructor(...e){super(...e),this.variant=`default`,this.size=`default`,this.disabled=!1,this.loading=!1,this.withCaret=!1,this.groupTrigger=!1,this.icon=!1,this.title=``,this.ariaLabel=null,this.ariaPressed=null,this.ariaExpanded=null,this.ariaHasPopup=null,this.type=`button`,this.hasDefaultSlotContent=!1,this.hasStartSlotContent=!1,this.hasEndSlotContent=!1,this.startSlotChanged=e=>{this.iconSlotChanged(e,`start`)},this.endSlotChanged=e=>{this.iconSlotChanged(e,`end`)},this.handleHostClick=e=>{if(this.disabled||this.loading||this.href||this.type!==`submit`&&this.type!==`reset`)return;let t=this.resolveAssociatedForm();t&&(e.preventDefault(),e.stopPropagation(),this.type===`reset`?t.reset():typeof t.requestSubmit==`function`?t.requestSubmit():t.dispatchEvent(new Event(`submit`,{bubbles:!0,cancelable:!0})))}}static{this.shadowRootOptions={mode:`open`,delegatesFocus:!0}}static{this.styles=V}defaultSlotChanged(e){let t=e.target;this.hasDefaultSlotContent=t.assignedNodes({flatten:!0}).some(e=>e.nodeType===Node.TEXT_NODE?e.textContent?.trim():e.nodeType===Node.ELEMENT_NODE)}iconSlotChanged(e,t){let n=e.target.assignedNodes({flatten:!0}).some(e=>e.nodeType===Node.TEXT_NODE?e.textContent?.trim():e.nodeType===Node.ELEMENT_NODE);t===`start`?this.hasStartSlotContent=n:this.hasEndSlotContent=n}buttonClasses(){return B({button:!0,"has-label":this.hasDefaultSlotContent,loading:this.loading,caret:this.withCaret,"group-trigger":this.groupTrigger})}connectedCallback(){super.connectedCallback(),this.setAttribute(`data-slot`,`button`),this.addEventListener(`click`,this.handleHostClick)}disconnectedCallback(){this.removeEventListener(`click`,this.handleHostClick),super.disconnectedCallback()}resolveAssociatedForm(){let e=(this.form||this.getAttribute(`form`)||``).trim();if(e){let t=this.ownerDocument?.getElementById(e);if(t instanceof HTMLFormElement&&t.id!==`main`)return t}let t=this.closest(`form`);return t&&t.id!==`main`?t:null}render(){let t=this.spinnerSize||k(this.size),n=A(this.variant,this.spinnerVariant),r=!!this.href,a=this.ariaLabel||this.title||``;return i`
+    `],R=f(h),z=class extends y{constructor(...e){super(...e),this.variant=`default`,this.size=`default`,this.disabled=!1,this.loading=!1,this.withCaret=!1,this.groupTrigger=!1,this.icon=!1,this.title=``,this.ariaLabel=null,this.ariaPressed=null,this.ariaExpanded=null,this.ariaHasPopup=null,this.type=`button`,this.hasDefaultSlotContent=!1,this.hasStartSlotContent=!1,this.hasEndSlotContent=!1,this.startSlotChanged=e=>{this.iconSlotChanged(e,`start`)},this.endSlotChanged=e=>{this.iconSlotChanged(e,`end`)},this.handleHostClick=e=>{if(this.disabled||this.loading||this.href||this.type!==`submit`&&this.type!==`reset`)return;let t=this.resolveAssociatedForm();t&&(e.preventDefault(),e.stopPropagation(),this.type===`reset`?t.reset():typeof t.requestSubmit==`function`?t.requestSubmit():t.dispatchEvent(new Event(`submit`,{bubbles:!0,cancelable:!0})))}}static{this.shadowRootOptions={mode:`open`,delegatesFocus:!0}}static{this.styles=L}defaultSlotChanged(e){let t=e.target;this.hasDefaultSlotContent=t.assignedNodes({flatten:!0}).some(e=>e.nodeType===Node.TEXT_NODE?e.textContent?.trim():e.nodeType===Node.ELEMENT_NODE)}iconSlotChanged(e,t){let n=e.target.assignedNodes({flatten:!0}).some(e=>e.nodeType===Node.TEXT_NODE?e.textContent?.trim():e.nodeType===Node.ELEMENT_NODE);t===`start`?this.hasStartSlotContent=n:this.hasEndSlotContent=n}buttonClasses(){return I({button:!0,"has-label":this.hasDefaultSlotContent,loading:this.loading,caret:this.withCaret,"group-trigger":this.groupTrigger})}connectedCallback(){super.connectedCallback(),this.setAttribute(`data-slot`,`button`),this.addEventListener(`click`,this.handleHostClick)}disconnectedCallback(){this.removeEventListener(`click`,this.handleHostClick),super.disconnectedCallback()}resolveAssociatedForm(){let e=(this.form||this.getAttribute(`form`)||``).trim();if(e){let t=this.ownerDocument?.getElementById(e);if(t instanceof HTMLFormElement&&t.id!==`main`)return t}let t=this.closest(`form`);return t&&t.id!==`main`?t:null}render(){let t=this.spinnerSize||k(this.size),n=A(this.variant,this.spinnerVariant),r=!!this.href,_=this.ariaLabel||this.title||``;return i`
             ${r?i`
                     <a
                         part="base"
@@ -851,7 +852,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
                         href=${this.href}
                         target=${this.target??e}
                         rel=${this.rel??e}
-                        aria-label=${a||e}
+                        aria-label=${_||e}
                         aria-pressed=${this.ariaPressed??e}
                         aria-expanded=${this.ariaExpanded??e}
                         aria-haspopup=${this.ariaHasPopup??e}
@@ -866,7 +867,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
                         ?disabled=${this.disabled}
                         aria-disabled=${this.disabled?`true`:e}
                         aria-busy=${this.loading?`true`:e}
-                        aria-label=${a||e}
+                        aria-label=${_||e}
                         aria-pressed=${this.ariaPressed??e}
                         aria-expanded=${this.ariaExpanded??e}
                         aria-haspopup=${this.ariaHasPopup??e}
@@ -878,7 +879,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
                 `}
         `}renderInner(t,n){return i`
             <span
-                class=${B({"icon-slot":!0,"icon-slot--start":!0,"icon-slot--has-content":this.hasStartSlotContent})}
+                class=${I({"icon-slot":!0,"icon-slot--start":!0,"icon-slot--has-content":this.hasStartSlotContent})}
             >
                 <slot name="start" @slotchange=${this.startSlotChanged}></slot>
             </span>
@@ -891,17 +892,17 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
                     ></pk-spinner>
                 `:e}
             <span
-                class=${B({label:!0,"is-empty":!this.hasDefaultSlotContent,loading:this.loading})}
+                class=${I({label:!0,"is-empty":!this.hasDefaultSlotContent,loading:this.loading})}
             >
                 <slot @slotchange=${this.defaultSlotChanged}></slot>
             </span>
             <span
-                class=${B({"icon-slot":!0,"icon-slot--end":!0,"icon-slot--has-content":this.hasEndSlotContent})}
+                class=${I({"icon-slot":!0,"icon-slot--end":!0,"icon-slot--has-content":this.hasEndSlotContent})}
             >
                 <slot name="end" @slotchange=${this.endSlotChanged}></slot>
             </span>
-            ${this.withCaret||this.groupTrigger?i`<span part="caret" class="caret">${z(H)}</span>`:e}
-        `}};s([C({reflect:!0})],U.prototype,`variant`,void 0),s([C({reflect:!0})],U.prototype,`size`,void 0),s([C({type:Boolean,reflect:!0})],U.prototype,`disabled`,void 0),s([C({type:Boolean,reflect:!0})],U.prototype,`loading`,void 0),s([C({reflect:!0,attribute:`spinner-size`})],U.prototype,`spinnerSize`,void 0),s([C({reflect:!0,attribute:`spinner-variant`})],U.prototype,`spinnerVariant`,void 0),s([C({reflect:!0,attribute:`spinner-tone`})],U.prototype,`spinnerTone`,void 0),s([C({type:Boolean,reflect:!0,attribute:`with-caret`})],U.prototype,`withCaret`,void 0),s([C({type:Boolean,reflect:!0,attribute:`group-trigger`})],U.prototype,`groupTrigger`,void 0),s([C({type:Boolean,reflect:!0})],U.prototype,`icon`,void 0),s([C()],U.prototype,`href`,void 0),s([C()],U.prototype,`target`,void 0),s([C()],U.prototype,`rel`,void 0),s([C()],U.prototype,`name`,void 0),s([C()],U.prototype,`value`,void 0),s([C()],U.prototype,`title`,void 0),s([C({attribute:`aria-label`})],U.prototype,`ariaLabel`,void 0),s([C({attribute:`aria-pressed`})],U.prototype,`ariaPressed`,void 0),s([C({attribute:`aria-expanded`})],U.prototype,`ariaExpanded`,void 0),s([C({attribute:`aria-haspopup`})],U.prototype,`ariaHasPopup`,void 0),s([C()],U.prototype,`type`,void 0),s([C({reflect:!0})],U.prototype,`form`,void 0),s([a()],U.prototype,`hasDefaultSlotContent`,void 0),s([a()],U.prototype,`hasStartSlotContent`,void 0),s([a()],U.prototype,`hasEndSlotContent`,void 0),U=s([T(`pk-button`)],U);var W=n`
+            ${this.withCaret||this.groupTrigger?i`<span part="caret" class="caret">${F(R)}</span>`:e}
+        `}};b([v({reflect:!0})],z.prototype,`variant`,void 0),b([v({reflect:!0})],z.prototype,`size`,void 0),b([v({type:Boolean,reflect:!0})],z.prototype,`disabled`,void 0),b([v({type:Boolean,reflect:!0})],z.prototype,`loading`,void 0),b([v({reflect:!0,attribute:`spinner-size`})],z.prototype,`spinnerSize`,void 0),b([v({reflect:!0,attribute:`spinner-variant`})],z.prototype,`spinnerVariant`,void 0),b([v({reflect:!0,attribute:`spinner-tone`})],z.prototype,`spinnerTone`,void 0),b([v({type:Boolean,reflect:!0,attribute:`with-caret`})],z.prototype,`withCaret`,void 0),b([v({type:Boolean,reflect:!0,attribute:`group-trigger`})],z.prototype,`groupTrigger`,void 0),b([v({type:Boolean,reflect:!0})],z.prototype,`icon`,void 0),b([v()],z.prototype,`href`,void 0),b([v()],z.prototype,`target`,void 0),b([v()],z.prototype,`rel`,void 0),b([v()],z.prototype,`name`,void 0),b([v()],z.prototype,`value`,void 0),b([v()],z.prototype,`title`,void 0),b([v({attribute:`aria-label`})],z.prototype,`ariaLabel`,void 0),b([v({attribute:`aria-pressed`})],z.prototype,`ariaPressed`,void 0),b([v({attribute:`aria-expanded`})],z.prototype,`ariaExpanded`,void 0),b([v({attribute:`aria-haspopup`})],z.prototype,`ariaHasPopup`,void 0),b([v()],z.prototype,`type`,void 0),b([v({reflect:!0})],z.prototype,`form`,void 0),b([_()],z.prototype,`hasDefaultSlotContent`,void 0),b([_()],z.prototype,`hasStartSlotContent`,void 0),b([_()],z.prototype,`hasEndSlotContent`,void 0),z=b([x(`pk-button`)],z);var B=n`
     @layer pk-component {
         :host {
             display: inline-block;
@@ -966,7 +967,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
             color: var(--pk-color-gray-800);
         }
     }
-`,G=l(S.check).replace(`<svg`,`<svg slot="start" part="success-icon"`),K=l(S.copy).replace(`<svg`,`<svg slot="start" part="copy-icon"`),q=2e3,J=class extends E{constructor(...e){super(...e),this.hasSlotController=new d(this,`icon`),this.value=``,this.from=``,this.disabled=!1,this.variant=`transparent`,this.ariaLabel=`Copy`,this.copiedLabel=`Copied`,this.copied=!1,this.resetCopied=()=>{this.copied=!1}}static{this.styles=W}disconnectedCallback(){window.clearTimeout(this.resetTimer),super.disconnectedCallback()}scheduleReset(){window.clearTimeout(this.resetTimer),this.resetTimer=window.setTimeout(this.resetCopied,q)}async copy(){if(this.disabled)return;let e=this.getRootNode(),t=m(e,this.from,this.value);if(t==null||t===``)this.dispatchEvent(new _);else try{await c(t),this.copied=!0,this.scheduleReset(),this.dispatchEvent(new b(t))}catch{this.dispatchEvent(new _)}}render(){let e=this.getAttribute(`slot`)===`end`;return i`
+`,V=d(u.check).replace(`<svg`,`<svg slot="start" part="success-icon"`),H=d(u.copy).replace(`<svg`,`<svg slot="start" part="copy-icon"`),U=2e3,W=class extends y{constructor(...e){super(...e),this.hasSlotController=new g(this,`icon`),this.value=``,this.from=``,this.disabled=!1,this.variant=`transparent`,this.ariaLabel=`Copy`,this.copiedLabel=`Copied`,this.copied=!1,this.resetCopied=()=>{this.copied=!1}}static{this.styles=B}disconnectedCallback(){window.clearTimeout(this.resetTimer),super.disconnectedCallback()}scheduleReset(){window.clearTimeout(this.resetTimer),this.resetTimer=window.setTimeout(this.resetCopied,U)}async copy(){if(this.disabled)return;let e=this.getRootNode(),t=l(e,this.from,this.value);if(t==null||t===``)this.dispatchEvent(new o);else try{await c(t),this.copied=!0,this.scheduleReset(),this.dispatchEvent(new s(t))}catch{this.dispatchEvent(new o)}}render(){let e=this.getAttribute(`slot`)===`end`;return i`
             <pk-button
                 part="button"
                 variant=${e?`none`:this.variant}
@@ -976,9 +977,9 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
                 ?disabled=${this.disabled}
                 @click=${this.copy}
             >
-                ${this.copied?g(G):this.hasSlotController.test(`icon`)?i`<slot name="icon" slot="start"></slot>`:g(K)}
+                ${this.copied?S(V):this.hasSlotController.test(`icon`)?i`<slot name="icon" slot="start"></slot>`:S(H)}
             </pk-button>
-        `}};s([C()],J.prototype,`value`,void 0),s([C()],J.prototype,`from`,void 0),s([C({type:Boolean,reflect:!0})],J.prototype,`disabled`,void 0),s([C({reflect:!0})],J.prototype,`variant`,void 0),s([C({attribute:`aria-label`})],J.prototype,`ariaLabel`,void 0),s([C({attribute:`copied-label`})],J.prototype,`copiedLabel`,void 0),s([a()],J.prototype,`copied`,void 0),J=s([T(`pk-copy-button`)],J);var Y=class extends E{constructor(...e){super(...e),this.icon=``,this.name=``,this.unsubscribeRegistry=null}static{this.styles=n`
+        `}};b([v()],W.prototype,`value`,void 0),b([v()],W.prototype,`from`,void 0),b([v({type:Boolean,reflect:!0})],W.prototype,`disabled`,void 0),b([v({reflect:!0})],W.prototype,`variant`,void 0),b([v({attribute:`aria-label`})],W.prototype,`ariaLabel`,void 0),b([v({attribute:`copied-label`})],W.prototype,`copiedLabel`,void 0),b([_()],W.prototype,`copied`,void 0),W=b([x(`pk-copy-button`)],W);var G=class extends y{constructor(...e){super(...e),this.icon=``,this.name=``,this.unsubscribeRegistry=null}static{this.styles=n`
         :host {
             display: inline-flex;
             align-items: center;
@@ -1000,7 +1001,7 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
             /* Allow intentional path overhang past the icon canvas. */
             overflow: visible;
         }
-    `}connectedCallback(){super.connectedCallback(),this.unsubscribeRegistry=h(()=>{this.requestUpdate()})}disconnectedCallback(){this.unsubscribeRegistry?.(),this.unsubscribeRegistry=null,super.disconnectedCallback()}render(){let t=v(this.icon||this.name);return t?i`${z(u(t,{title:this.label}))}`:e}};s([C()],Y.prototype,`icon`,void 0),s([C()],Y.prototype,`name`,void 0),s([C()],Y.prototype,`label`,void 0),Y=s([T(`pk-icon`)],Y);var X=n`
+    `}connectedCallback(){super.connectedCallback(),this.unsubscribeRegistry=m(()=>{this.requestUpdate()})}disconnectedCallback(){this.unsubscribeRegistry?.(),this.unsubscribeRegistry=null,super.disconnectedCallback()}render(){let t=p(this.icon||this.name);return t?i`${F(f(t,{title:this.label}))}`:e}};b([v()],G.prototype,`icon`,void 0),b([v()],G.prototype,`name`,void 0),b([v()],G.prototype,`label`,void 0),G=b([x(`pk-icon`)],G);var K=n`
     @layer pk-component {
         :host {
             display: flex;
@@ -1435,11 +1436,11 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
             --pk-btn-radius-default: var(--_pk-state-panel-action-radius);
         }
     }
-`,Z=3e3,Q={empty:S.emptySet,info:S.circleInfo,success:S.circleCheck,warning:S.triangleExclamation,error:S.triangleExclamation},$=class extends E{constructor(...e){super(...e),this.hasSlotController=new d(this,`title`,`icon`,`details`,`actions`),this.variant=`empty`,this.size=`default`,this.layout=`region`,this.heading=``,this.headingLevel=2,this.icon=``,this.hideIcon=!1,this.announce=`off`,this.detailsLabel=`Details`,this.detailsOpen=!1,this.copyable=!1,this.copyLabel=`Copy details`,this.copiedLabel=`Details copied.`,this.copyErrorLabel=`Copy failed. Select the details and copy them manually.`,this.copyStatus=``,this.copyFailed=!1}static{this.styles=X}disconnectedCallback(){window.clearTimeout(this.copyStatusResetTimer),super.disconnectedCallback()}hasTitle(){return!!this.heading||this.hasSlotController.test(`title`)}get detailsValue(){return(this.detailsSlot?.assignedNodes({flatten:!0})??[]).map(e=>e.textContent??``).join(``).trim()}resetCopyStatusLater(){window.clearTimeout(this.copyStatusResetTimer),this.copyStatusResetTimer=window.setTimeout(()=>{this.copyStatus=``,this.copyFailed=!1},Z)}showCopySuccess(){this.copyFailed=!1,this.copyStatus=this.copiedLabel,this.resetCopyStatusLater()}showCopyError(){this.copyFailed=!0,this.copyStatus=this.copyErrorLabel,this.resetCopyStatusLater()}handleCopySuccess(){this.showCopySuccess()}handleCopyError(){this.showCopyError(),this.selectDetails()}selectDetails(){let e=this.detailsSlot?.assignedNodes({flatten:!0})??[],t=e[0],n=e[e.length-1];if(!t||!n)return;this.detailsOpen=!0;let r=document.createRange();r.setStartBefore(t),r.setEndAfter(n);let i=window.getSelection();i?.removeAllRanges(),i?.addRange(r)}async copyDetails(){let e=this.detailsValue;if(!e)this.showCopyError(),this.dispatchEvent(new _);else if(this.copyButton)this.copyButton.value=e,await this.copyButton.copy();else try{await c(e),this.showCopySuccess();let t=new b(e);this.dispatchEvent(t)}catch{this.showCopyError(),this.selectDetails(),this.dispatchEvent(new _)}}handleDetailsToggle(e){this.detailsOpen=e.currentTarget.open}renderIcon(){if(this.hideIcon)return e;let t;return t=this.hasSlotController.test(`icon`)?i`<slot name="icon"></slot>`:this.icon?i`<pk-icon .icon=${this.icon}></pk-icon>`:z(l(Q[this.variant]??Q.empty)),i`
+`,q=3e3,J={empty:u.emptySet,info:u.circleInfo,success:u.circleCheck,warning:u.triangleExclamation,error:u.triangleExclamation},Y=class extends y{constructor(...e){super(...e),this.hasSlotController=new g(this,`title`,`icon`,`details`,`actions`),this.variant=`empty`,this.size=`default`,this.layout=`region`,this.heading=``,this.headingLevel=2,this.icon=``,this.hideIcon=!1,this.announce=`off`,this.detailsLabel=`Details`,this.detailsOpen=!1,this.copyable=!1,this.copyLabel=`Copy details`,this.copiedLabel=`Details copied.`,this.copyErrorLabel=`Copy failed. Select the details and copy them manually.`,this.copyStatus=``,this.copyFailed=!1}static{this.styles=K}disconnectedCallback(){window.clearTimeout(this.copyStatusResetTimer),super.disconnectedCallback()}hasTitle(){return!!this.heading||this.hasSlotController.test(`title`)}get detailsValue(){return(this.detailsSlot?.assignedNodes({flatten:!0})??[]).map(e=>e.textContent??``).join(``).trim()}resetCopyStatusLater(){window.clearTimeout(this.copyStatusResetTimer),this.copyStatusResetTimer=window.setTimeout(()=>{this.copyStatus=``,this.copyFailed=!1},q)}showCopySuccess(){this.copyFailed=!1,this.copyStatus=this.copiedLabel,this.resetCopyStatusLater()}showCopyError(){this.copyFailed=!0,this.copyStatus=this.copyErrorLabel,this.resetCopyStatusLater()}handleCopySuccess(){this.showCopySuccess()}handleCopyError(){this.showCopyError(),this.selectDetails()}selectDetails(){let e=this.detailsSlot?.assignedNodes({flatten:!0})??[],t=e[0],n=e[e.length-1];if(!t||!n)return;this.detailsOpen=!0;let r=document.createRange();r.setStartBefore(t),r.setEndAfter(n);let i=window.getSelection();i?.removeAllRanges(),i?.addRange(r)}async copyDetails(){let e=this.detailsValue;if(!e)this.showCopyError(),this.dispatchEvent(new o);else if(this.copyButton)this.copyButton.value=e,await this.copyButton.copy();else try{await c(e),this.showCopySuccess();let t=new s(e);this.dispatchEvent(t)}catch{this.showCopyError(),this.selectDetails(),this.dispatchEvent(new o)}}handleDetailsToggle(e){this.detailsOpen=e.currentTarget.open}renderIcon(){if(this.hideIcon)return e;let t;return t=this.hasSlotController.test(`icon`)?i`<slot name="icon"></slot>`:this.icon?i`<pk-icon .icon=${this.icon}></pk-icon>`:F(d(J[this.variant]??J.empty)),i`
             <span part="icon-shell" class="icon-shell" aria-hidden="true">
                 <span part="icon" class="icon">${t}</span>
             </span>
-        `}render(){let t=this.announce===`assertive`?`alert`:this.announce===`polite`?`status`:e,n=this.announce===`off`?e:this.announce,r=this.hasSlotController.test(`details`),a=this.hasSlotController.test(`actions`);return i`
+        `}render(){let t=this.announce===`assertive`?`alert`:this.announce===`polite`?`status`:e,n=this.announce===`off`?e:this.announce,r=this.hasSlotController.test(`details`),_=this.hasSlotController.test(`actions`);return i`
             <div
                 part="base"
                 class="panel"
@@ -1502,6 +1503,6 @@ import{C as e,D as t,E as n,S as r,T as i,_ as a,a as o,b as s,c,d as l,f as u,g
                         </details>
                     `:e}
 
-                ${a?i`<div part="actions" class="actions"><slot name="actions"></slot></div>`:e}
+                ${_?i`<div part="actions" class="actions"><slot name="actions"></slot></div>`:e}
             </div>
-        `}};s([C({reflect:!0})],$.prototype,`variant`,void 0),s([C({reflect:!0})],$.prototype,`size`,void 0),s([C({reflect:!0})],$.prototype,`layout`,void 0),s([C()],$.prototype,`heading`,void 0),s([C({type:Number,attribute:`heading-level`})],$.prototype,`headingLevel`,void 0),s([C()],$.prototype,`icon`,void 0),s([C({type:Boolean,attribute:`hide-icon`,reflect:!0})],$.prototype,`hideIcon`,void 0),s([C({reflect:!0})],$.prototype,`announce`,void 0),s([C({attribute:`details-label`})],$.prototype,`detailsLabel`,void 0),s([C({type:Boolean,attribute:`details-open`,reflect:!0})],$.prototype,`detailsOpen`,void 0),s([C({type:Boolean,reflect:!0})],$.prototype,`copyable`,void 0),s([C({attribute:`copy-label`})],$.prototype,`copyLabel`,void 0),s([C({attribute:`copied-label`})],$.prototype,`copiedLabel`,void 0),s([C({attribute:`copy-error-label`})],$.prototype,`copyErrorLabel`,void 0),s([O(`slot[name="details"]`)],$.prototype,`detailsSlot`,void 0),s([O(`pk-copy-button.copy`)],$.prototype,`copyButton`,void 0),s([a()],$.prototype,`copyStatus`,void 0),s([a()],$.prototype,`copyFailed`,void 0),$=s([T(`pk-state-panel`)],$);export{$ as PkStatePanel};
+        `}};b([v({reflect:!0})],Y.prototype,`variant`,void 0),b([v({reflect:!0})],Y.prototype,`size`,void 0),b([v({reflect:!0})],Y.prototype,`layout`,void 0),b([v()],Y.prototype,`heading`,void 0),b([v({type:Number,attribute:`heading-level`})],Y.prototype,`headingLevel`,void 0),b([v()],Y.prototype,`icon`,void 0),b([v({type:Boolean,attribute:`hide-icon`,reflect:!0})],Y.prototype,`hideIcon`,void 0),b([v({reflect:!0})],Y.prototype,`announce`,void 0),b([v({attribute:`details-label`})],Y.prototype,`detailsLabel`,void 0),b([v({type:Boolean,attribute:`details-open`,reflect:!0})],Y.prototype,`detailsOpen`,void 0),b([v({type:Boolean,reflect:!0})],Y.prototype,`copyable`,void 0),b([v({attribute:`copy-label`})],Y.prototype,`copyLabel`,void 0),b([v({attribute:`copied-label`})],Y.prototype,`copiedLabel`,void 0),b([v({attribute:`copy-error-label`})],Y.prototype,`copyErrorLabel`,void 0),b([O(`slot[name="details"]`)],Y.prototype,`detailsSlot`,void 0),b([O(`pk-copy-button.copy`)],Y.prototype,`copyButton`,void 0),b([_()],Y.prototype,`copyStatus`,void 0),b([_()],Y.prototype,`copyFailed`,void 0),Y=b([x(`pk-state-panel`)],Y);export{Y as PkStatePanel};
