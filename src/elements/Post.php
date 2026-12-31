@@ -41,7 +41,7 @@ class Post extends Element
         return new PostQuery(static::class);
     }
 
-    protected static function defineSources(string $context = null): array
+    protected static function defineSources(?string $context = null): array
     {
         $sources = [
             [
@@ -106,7 +106,7 @@ class Post extends Element
         return ['title', 'dateCreated', 'success', 'account', 'entry'];
     }
 
-    protected static function defineActions(string $source = null): array
+    protected static function defineActions(?string $source = null): array
     {
         $actions = [];
 

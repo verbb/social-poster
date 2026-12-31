@@ -7,6 +7,7 @@ use verbb\socialposter\models\Payload;
 use Craft;
 use craft\web\Controller;
 
+use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
 class PostsController extends Controller
@@ -38,9 +39,13 @@ class PostsController extends Controller
         return $this->renderTemplate('social-poster/posts');
     }
 
-    public function actionEdit(int $postId = null): Response
+    public function actionEdit(?int $postId = null): Response
     {
         $post = SocialPoster::$plugin->getPosts()->getPostById($postId);
+
+        if (!$post) {
+            throw new NotFoundHttpException('Post not found');
+        }
 
         return $this->renderTemplate('social-poster/posts/_edit', [
             'post' => $post,

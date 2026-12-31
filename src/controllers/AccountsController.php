@@ -43,7 +43,7 @@ class AccountsController extends Controller
         ]);
     }
 
-    public function actionEdit(?string $handle = null, AccountInterface $account = null): Response
+    public function actionEdit(?string $handle = null, ?AccountInterface $account = null): Response
     {
         $accountsService = SocialPoster::$plugin->getAccounts();
 

@@ -88,6 +88,7 @@ class Accounts extends Component
             $config['errorMessage'] = $e->getMessage();
             $config['expectedType'] = $config['type'];
             unset($config['type']);
+
             return new accountTypes\MissingAccount($config);
         }
     }
@@ -139,6 +140,7 @@ class Accounts extends Component
 
         if ($runValidation && !$account->validate()) {
             SocialPoster::info('Account not saved due to validation error.');
+
             return false;
         }
 
@@ -303,7 +305,7 @@ class Accounts extends Component
             ->orderBy(['sortOrder' => SORT_ASC]);
     }
 
-    private function _getAccountRecordById(int $accountId = null): ?AccountRecord
+    private function _getAccountRecordById(?int $accountId = null): ?AccountRecord
     {
         if ($accountId !== null) {
             $accountRecord = AccountRecord::findOne(['id' => $accountId]);

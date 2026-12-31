@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed an error when opening a post that no longer exists, which now shows a “not found” page.
+- Fixed code that’s deprecated in PHP 8.4 and later.
+
 ## 5.2.2 - 2026-12-28
 
 ### Changed
